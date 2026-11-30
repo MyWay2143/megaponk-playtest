@@ -103,9 +103,9 @@
   .book-binding{clip-path:polygon(0 9.16%,97.34% 7.54%,98.62% 94.23%,0 97.29%)}
   .book-facing{
     display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-    /* Same underside of the leaf and hinge as WideJournal.shader, bx = 17 - x. */
-    transform:translateX(-96.85185%) scaleX(-1);
-    clip-path:polygon(3.148% 9.114%,97.33% 7.54%,98.62% 94.23%,3.148% 97.19%);
+    /* Reflect about the binding centre texel, matching bx = -x * 533/516 in Unity. */
+    transform-origin:left center;transform:scaleX(-0.968105);
+    clip-path:polygon(0 9.1667%,97.33% 7.54%,98.62% 94.23%,0 97.2917%);
   }
   #nickname-screen,#loading:not(.opening){background:#21140e url('wide-desk.webp') center/cover no-repeat}
 }
