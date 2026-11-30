@@ -39,37 +39,82 @@
     if(failed)return;
     root.hidden=true;document.getElementById('game').focus();menuOpened();
   }
-  const nameKey='megaponk.nickname';
-  const validName=value=>{const n=(value||'').trim().normalize();return n.length>=2&&n.length<=16&&/^[\p{L}\p{Nd}_-]+$/u.test(n)?n:null;};
-  function remember(name){window.MegaPonkNickname=name;try{localStorage.setItem(nameKey,name)}catch{}}
-  async function savedName(){
-    try { const cached=validName(localStorage.getItem(nameKey));if(cached)return cached; } catch{}
-    // Read the existing Unity preferences without starting or changing its filesystem.
-    try {
-      const databases=await indexedDB.databases();if(!databases.some(d=>d.name==='/idbfs'))return null;
-      return await new Promise(resolve=>{
-        let settled=false,db;const finish=value=>{if(settled)return;settled=true;if(db)db.close();resolve(value)};
-        setTimeout(()=>finish(null),1800);
-        const req=indexedDB.open('/idbfs');req.onerror=()=>finish(null);req.onsuccess=()=>{
-          db=req.result;if(settled){db.close();return}if(!db.objectStoreNames.contains('FILE_DATA')){finish(null);return}
-          const cursor=db.transaction('FILE_DATA').objectStore('FILE_DATA').openCursor();cursor.onerror=()=>finish(null);cursor.onsuccess=()=>{
-            const c=cursor.result;if(!c){finish(null);return}
-            if(String(c.key).endsWith('/preferences.json')){try{const name=validName(JSON.parse(new TextDecoder().decode(c.value.contents)).Nickname);if(name){finish(name);return}}catch{}}
-            c.continue();
-          };
-        };
-      });
-    }catch{return null}
-  }
-  async function beforeLoad(start){
-    const form=document.getElementById('nickname-form'),screen=document.getElementById('nickname-screen'),input=document.getElementById('nickname-input');
-    let begun=false;function proceed(name){if(begun)return;begun=true;remember(name);screen.hidden=true;root.hidden=false;window.MegaPonkBook.align();start()}
+  const guestNameKey = 'megaponk.nickname', sessionKey = 'megaponk.googleSession';
+  let accountMode = 'guest', googleCredential = '';
+  function read(key){try{return localStorage.getItem(key)}catch{return null}}
+  function write(key,value){try{localStorage.setItem(key,value)}catch{}}
+  function forgetSession(){try{localStorage.removeItem(sessionKey)}catch{}}
+  function remember(name){if(accountMode==='guest')write(guestNameKey,name)}
+
+  function beforeLoad(start){
+    const screen=document.getElementById('nickname-screen');
+    const slot=document.getElementById('google-login'), status=document.getElementById('login-status');
+    let begun=false;
+    let buttonResize;
+    function proceed(mode,credential=''){
+      if(begun)return;
+      begun=true;
+      buttonResize?.disconnect();
+      accountMode=mode;
+      googleCredential=credential;
+      if(mode==='guest'){
+        const nonce=crypto.getRandomValues(new Uint32Array(1))[0];
+        window.MegaPonkNickname=read(guestNameKey)||('Гость_'+String(nonce%1000000).padStart(6,'0'));
+      }
+      screen.hidden=true;
+      root.hidden=false;
+      window.MegaPonkBook.align();
+      start();
+    }
+    if(read(sessionKey)==='1'){proceed('google');return}
     screen.hidden=false;
-    const existing=await savedName();if(existing){proceed(existing);return}
-    input.focus();form.onsubmit=event=>{event.preventDefault();const name=validName(input.value);if(!name){input.setCustomValidity('Введи от 2 до 16 букв или цифр');input.reportValidity();return}proceed(name)};
-    input.oninput=()=>input.setCustomValidity('');
+    document.getElementById('guest-login').onclick=()=>proceed('guest');
+    const clientId=document.querySelector('meta[name="google-signin-client_id"]').content.trim();
+    if(!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(clientId)){
+      status.textContent='Вход через Google пока недоступен.';
+      return;
+    }
+    const sdk=document.createElement('script');
+    sdk.async=true;
+    sdk.src='https://accounts.google.com/gsi/client?hl=ru';
+    sdk.onload=()=>{
+      if(begun)return;
+      try{
+        const id=window.google.accounts.id;
+        id.initialize({client_id:clientId,auto_select:false,callback:response=>{
+          if(response.credential)proceed('google',response.credential);
+        }});
+        let renderedWidth = 0;
+        function renderGoogleButton() {
+          const width = slot.clientWidth;
+          if (begun || width === 0 || width === renderedWidth) return;
+          renderedWidth = width;
+          slot.replaceChildren();
+          id.renderButton(slot, {
+            theme: 'filled_black', size: 'medium', shape: 'rectangular',
+            text: 'signin', locale: 'ru', width
+          });
+        }
+        renderGoogleButton();
+        buttonResize = new ResizeObserver(renderGoogleButton);
+        buttonResize.observe(slot);
+      }catch{sdk.onerror()}
+    };
+    sdk.onerror=()=>{if(!begun)status.textContent='Не удалось подключиться к Google.'};
+    document.head.appendChild(sdk);
+  }
+  function loginFailed(){
+    forgetSession();
+    googleCredential='';
+    window.MegaPonkLoading.fail();
+    document.getElementById('loading-message').textContent='Не удалось войти в Google-аккаунт. Повтори вход или выбери гостя.';
+    document.getElementById('loading-retry').textContent='К выбору входа';
   }
   window.MegaPonkLoading={beforeLoad,remember,progress,opened,
+    usesGoogle:()=>accountMode==='google',
+    takeCredential:()=>{const token=googleCredential;googleCredential='';return token},
+    signedIn:()=>write(sessionKey,'1'),loginFailed,
+    signOut:()=>{forgetSession();location.reload()},
     engineReady:()=>{engine=true;progress(1);setTimeout(()=>{if(!menu)window.MegaPonkLoading.fail()},45000);reveal()},
     menuReady:()=>{menu=true;reveal()},
     fail:()=>{failed=true;if(fillMotion)fillMotion.pause();if(countMotion)countMotion.pause();document.getElementById('loading-error').hidden=false;}

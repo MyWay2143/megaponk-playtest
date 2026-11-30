@@ -19,6 +19,7 @@ uniform sampler2D uPrint,uBook,uVerso;
 uniform mat3 uInverse;
 uniform vec2 uResolution,uOrigin,uSize;
 uniform vec4 uFold,uMotion;
+uniform float uFacingPage;
 out vec4 color;
 float sat(float x){return clamp(x,0.0,1.0);}vec2 sat(vec2 x){return clamp(x,vec2(0.0),vec2(1.0));}
 vec3 readPrint(vec2 uv,float lod){vec3 p=uInverse*vec3(uv*vec2(540.0,960.0),1.0);vec2 local=p.xy/p.z/vec2(540.0,960.0);if(all(greaterThanEqual(local,vec2(0.0)))&&all(lessThanEqual(local,vec2(1.0))))return texture(uPrint,local,lod).rgb;return textureLod(uBook,uv,lod).rgb;}
@@ -147,7 +148,11 @@ vec4 atlasCurl(vec2 uv, vec4 fold, vec4 motion)
 }
 
 void main(){vec2 pixel=vec2(gl_FragCoord.x,uResolution.y-gl_FragCoord.y);vec2 uv=(pixel-uOrigin)/uSize;
-color=atlasCurl(uv,uFold,uMotion)*movablePaper(uv)*mix(1.0,smoothstep(9.0,17.0,uv.x*540.0),smoothstep(.68,.95,uMotion.x));
+float landing=smoothstep(.77,1.,uMotion.x);
+vec4 fold=uFold;
+fold.w-=52.*landing*uFacingPage;
+float opacity=mix(1.,smoothstep(9.,17.,uv.x*540.)*(1.-uFacingPage),landing);
+color=atlasCurl(uv,fold,uMotion)*movablePaper(uv)*opacity;
 }
 `;
   function compile(gl,type,source){const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));return shader}
@@ -167,7 +172,11 @@ color=atlasCurl(uv,uFold,uMotion)*movablePaper(uv)*mix(1.0,smoothstep(9.0,17.0,u
       [print,book,verso].forEach((image,index)=>{const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0+index);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(gl.getUniformLocation(program,['uPrint','uBook','uVerso'][index]),index)});
       const inv=inverse(homography(540,960,quad));gl.uniformMatrix3fv(gl.getUniformLocation(program,'uInverse'),false,new Float32Array([inv[0],inv[3],inv[6],inv[1],inv[4],inv[7],inv[2],inv[5],inv[8]]));
       const smooth=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+      const wide=matchMedia('(min-aspect-ratio:3/2) and (hover:hover) and (pointer:fine)');
+      const facingPage=gl.getUniformLocation(program,'uFacingPage');
       function draw(time){
+        gl.uniform1f(facingPage,wide.matches ? 1 : 0);
+        window.MegaPonkBook.progress=time;
         // Hand the last curl to the live Unity fold without a one-frame double exposure.
         canvas.style.opacity=String(1-smooth(Math.min(1,Math.max(0,(time-.84)/.16))));
         const dpr=Math.min(devicePixelRatio||1,2),rect=stage.getBoundingClientRect();const width=Math.round(innerWidth*dpr),height=Math.round(innerHeight*dpr);if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(gl.getUniformLocation(program,'uResolution'),canvas.width,canvas.height);gl.uniform2f(gl.getUniformLocation(program,'uOrigin'),rect.left*dpr,rect.top*dpr);gl.uniform2f(gl.getUniformLocation(program,'uSize'),rect.width*dpr,rect.height*dpr);
