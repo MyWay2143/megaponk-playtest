@@ -26,7 +26,8 @@
 #nickname-screen{position:absolute;inset:0;z-index:6;display:grid;place-items:safe center;overflow:auto;background:#100c09;color:#3b2112}
 #nickname-screen[hidden]{display:none}
 .nickname-book{position:relative;width:min(100%,max(320px,56.25dvh));aspect-ratio:9/16;container-type:inline-size;background:url('nickname-book.webp') center/100% 100% no-repeat}
-#login-panel{position:absolute;top:26%;left:16%;width:71%;text-align:center;font:4.2cqw/1.3 Georgia,serif}
+/* Text and hit targets share the incline of the parchment at the login row. */
+#login-panel{transform:rotate(-1.5deg);transform-origin:center;position:absolute;top:26%;left:16%;width:71%;text-align:center;font:4.2cqw/1.3 Georgia,serif}
 #login-panel h1 {
   margin: 0 0 clamp(16px, 5cqw, 32px);
   font-size: 8cqw;
