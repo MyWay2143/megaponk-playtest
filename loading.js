@@ -63,10 +63,10 @@
       }
       screen.hidden=true;
       root.hidden=false;
-      window.MegaPonkBook.align();
       start();
     }
     if(read(sessionKey)==='1'){proceed('google');return}
+    root.hidden=false;
     screen.hidden=false;
     document.getElementById('guest-login').onclick=()=>proceed('guest');
     const clientId=document.querySelector('meta[name="google-signin-client_id"]').content.trim();

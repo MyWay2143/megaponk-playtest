@@ -24,31 +24,31 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 #fullscreen-tip{position:absolute;z-index:3;right:8px;bottom:55px;max-width:18rem;padding:.75rem;border-radius:6px;background:#281e17;color:#ffe8b9}
 @media(display-mode:standalone){#fullscreen{display:none}}
 </style>
-<link rel="stylesheet" href="loading.css?v=fd5e37dd64484100">
-<link rel="preload" as="image" href="loading-leather.webp?v=0c3703d42fde6210">
+<link rel="stylesheet" href="loading.css?v=d952fd07c887f011">
 </head>
 <body>
 <div id="screen"><main><canvas id="game" tabindex="0" aria-label="MegaPonk"></canvas>
 <section id="battle-loading" hidden role="status" aria-label="Загрузка боя"><div>Загрузка боя <output>0%</output><progress max="100" value="0"></progress></div></section>
-<section id="nickname-screen" aria-labelledby="login-title" hidden>
-  <div class="nickname-book"><div id="login-panel">
-    <h1 id="login-title">Вход в игру</h1>
+
+<img id="journal-leather" src="loading-leather.webp?v=a780739275dc1ebf" alt="" hidden>
+<img id="journal-desk" src="wide-desk.webp?v=7f8f4cbfb1def91c" alt="" hidden>
+<div id="loading" hidden><div class="book-stage"><img class="book-binding" src="nickname-book.webp?v=b1bca7362c17469f" alt=""><div class="book-front"><img src="loading-tree.webp?v=f7c9b6f38a2b9546" alt="MegaPonk — обложка книги" fetchpriority="high"><section id="nickname-screen" aria-label="Вход в игру" hidden>
+  <div id="login-panel">
     <div class="signet-frame">
       <div id="google-login"><button class="google-placeholder" type="button" disabled>Войти через Google</button></div>
     </div>
     <p id="login-status" role="status" aria-live="polite"></p>
     <button class="book-action" type="button" id="guest-login">Играть как гость</button>
-  </div></div>
-</section>
-<div id="loading" hidden><div class="book-stage"><img class="book-facing" src="loading-book.jpg?v=4523c8e2516e422d" alt=""><img class="book-binding" src="loading-book.jpg?v=4523c8e2516e422d" alt=""><div class="book-front"><img src="loading-tree.webp?v=3dc352114aa68fe5" alt="MegaPonk — обложка книги" fetchpriority="high"><div class="book-meter" role="progressbar" aria-label="Загрузка игры" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="book-meter-fill"></div></div><span class="book-percent" aria-label="Загружено 0 процентов">0%</span></div><img class="book-corner" src="loading-book.jpg?v=4523c8e2516e422d" alt=""></div><div id="loading-error" role="alert" hidden><span id="loading-message">Не удалось загрузить игру. Проверь соединение и попробуй ещё раз.</span><button id="loading-retry" type="button">Повторить</button></div></div></main>
+  </div>
+</section><div class="book-meter" role="progressbar" aria-label="Загрузка игры" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="book-meter-fill"></div></div><span class="book-percent" aria-label="Загружено 0 процентов">0%</span></div></div><div id="loading-error" role="alert" hidden><span id="loading-message">Не удалось загрузить игру. Проверь соединение и попробуй ещё раз.</span><button id="loading-retry" type="button">Повторить</button></div></div></main>
 <button id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 <span id="fullscreen-tip" role="status" hidden></span></div>
 
-<script id="battle-catalog" type="application/json">{"packs":[{"file":"Battle/archerspiritidle-4312029c46c92e1628a5d955.bundle.gz","integrity":"sha256-QxICnEbJLhYopdlVQHlavj8PFry4nPfua2hOOFPyA7k=","bytes":1322528,"keys":["Art/ArcherSpiritIdle"]},{"file":"Battle/runemage-8d5f47146fc494627365262a.bundle.gz","integrity":"sha256-jV9HFG/ElGJzZSYq72pPVipvGHw36QbLvBdKcHPK3rc=","bytes":685308,"keys":["Art/RuneMage"]},{"file":"Battle/battlemobs-4bc6637f787e22ef4bc8e833.bundle.gz","integrity":"sha256-S8Zjf3h+Iu9LyOgzSow7H5GvWG8oPQ85TtF139n7VaU=","bytes":971336,"keys":["Atlases/BattleMobs"]},{"file":"Battle/battlelatemobs-20461647f46324ce678ebe7d.bundle.gz","integrity":"sha256-IEYWR/RjJM5njr59Tww6J37uPPrC++nsLQ8BxobwQgM=","bytes":518636,"keys":["Atlases/BattleLateMobs"]},{"file":"Battle/battleui-960efc192dea887a9b56cbe8.bundle.gz","integrity":"sha256-lg78GS3qiHqbVsvoKEkIKQZl/I8O1zx/jr0iTo/Bu2E=","bytes":602927,"keys":["Atlases/BattleUI"]},{"file":"Battle/battlecards-b9d76ed00ca06102cd18728e.bundle.gz","integrity":"sha256-uddu0AygYQLNGHKOSstnzK3t3h7SDVkW5zh02HXKesg=","bytes":890405,"keys":["Atlases/BattleCards"]},{"file":"Battle/iceshardframes-f4c6649bd2bc59e21fc298b4.bundle.gz","integrity":"sha256-9MZkm9K8WeIfwpi0Nzgj2iEBaTCT6KHBliybJFfVTK4=","bytes":261127,"keys":["Art/IceShardFrames","Art/IceBreakFrames"]},{"file":"Battle/embershardframes-f4685ef597264afb853c6e76.bundle.gz","integrity":"sha256-9Ghe9ZcmSvuFPG52kpVJD1kgEjuUdzYtsYBvTysQLQs=","bytes":1278814,"keys":["Art/EmberShardFrames","Art/EmberBurstFrames"]},{"file":"Battle/starnova-7806ac0b4a12deb379a24f6d.bundle.gz","integrity":"sha256-eAasC0oS3rN5ok9tEU3MRcwqcilMwRcrbrd73q1vjmM=","bytes":764058,"keys":["Art/StarNova"]},{"file":"Battle/pickupturns-12843f93ae15694879d27eb5.bundle.gz","integrity":"sha256-EoQ/k64VaUh50n61kdBNVzRqg294qUAq+J3RgwTSAQw=","bytes":503136,"keys":["Art/PickupTurns","Art/ArcherSoul","Art/ReviveFlare","Art/FireSealRunes"]},{"file":"Battle/arrowflights-d81522f6f032330d7640237c.bundle.gz","integrity":"sha256-2BUi9vAyMw12QCN8Xi077BTV3S7JYMf4iV31WBsfFFc=","bytes":436158,"keys":["Art/ArrowFlights","Art/PaintedArrowParticles","Atlases/BowPoses"]}]}</script>
+<script id="battle-catalog" type="application/json">{"packs":[{"file":"Battle/archerspiritidle-f7a486e5d54827ee25672a6c.bundle.gz","integrity":"sha256-96SG5dVIJ+4lZypsQy8LmL0laDjNnLkH1PvywB5iqYA=","bytes":103650,"keys":["Art/ArcherSpiritIdle"]},{"file":"Battle/runemage-d10644191a7ab9d003d1ba2c.bundle.gz","integrity":"sha256-0QZEGRp6udAD0bosVTSf7r3v1dnZWlwcyhaCxMFgqfY=","bytes":102839,"keys":["Art/RuneMage"]},{"file":"Battle/battlemobs-f1811e115c60c4215a74ea60.bundle.gz","integrity":"sha256-8YEeEVxgxCFadOpgjXpksNnS3SD2LzVvtWfC+1/F7J4=","bytes":212317,"keys":["Atlases/BattleMobs"]},{"file":"Battle/battlelatemobs-55f7d380a7f74292da4e24d6.bundle.gz","integrity":"sha256-VffTgKf3QpLaTiTWyARs3Y36FofJNti4TAHfuUmKM7g=","bytes":165101,"keys":["Atlases/BattleLateMobs"]},{"file":"Battle/battleui-c89b602e3714703ea507a807.bundle.gz","integrity":"sha256-yJtgLjcUcD6lB6gHRRzRBxOFQsg3bPhU2poRZH3pdFk=","bytes":202691,"keys":["Atlases/BattleUI"]},{"file":"Battle/battlecards-8e216cfa36b7f055eb3936ac.bundle.gz","integrity":"sha256-jiFs+ja38FXrOTasn2IogmIbNpkqyl+455WnU/1gEbU=","bytes":344640,"keys":["Atlases/BattleCards"]},{"file":"Battle/iceshardframes-103345be17df494cc92fd6c1.bundle.gz","integrity":"sha256-EDNFvhffSUzJL9bBiUDzh8vD3C0AVdHUOM+OgjAv6M8=","bytes":48361,"keys":["Art/IceShardFrames","Art/IceBreakFrames"]},{"file":"Battle/embershardframes-7a1c0b1068b9f6d8e94591da.bundle.gz","integrity":"sha256-ehwLEGi59tjpRZHax/scdiUGMrnESqxUc9UYTFlsKbM=","bytes":107727,"keys":["Art/EmberShardFrames","Art/EmberBurstFrames"]},{"file":"Battle/starnova-a0f7ec3b8fab6fc7a14d5a66.bundle.gz","integrity":"sha256-oPfsO4+rb8ehTVpmFhfbqPAEBwu/tC/W89HbVubKy1c=","bytes":59901,"keys":["Art/StarNova"]},{"file":"Battle/pickupturns-1b1c99db289e44d765ceb70d.bundle.gz","integrity":"sha256-GxyZ2yieRNdlzrcNZHMdQ6yLnL5io/0mGmUNpnt4m6c=","bytes":196969,"keys":["Art/PickupTurns","Art/ArcherSoul","Art/ReviveFlare","Art/FireSealRunes"]},{"file":"Battle/arrowflights-42ea6beb41a13f665389fe83.bundle.gz","integrity":"sha256-Qupr60GhP2ZTif6DJZUqFyXbqqkIaqIE66vAMskQ14A=","bytes":112858,"keys":["Art/ArrowFlights","Art/PaintedArrowParticles","Atlases/BowPoses"]}]}</script>
 <script src="battle-packs.js?v=2a7f7a9fe43bb97e"></script>
-<script src="loading-book.js?v=a9ecea7c23e5d96d"></script>
-<script src="loading.js?v=64593e08692778f4"></script>
-<script src="Build/Web.loader.js?v=9146fa1e863c9293"></script>
+<script src="loading-book.js?v=c7383a2f12a36401"></script>
+<script src="loading.js?v=da8feb3b6b259271"></script>
+<script src="Build/Web.loader.js?v=dc976ab0ec348ecf"></script>
 <script>
 const canvas=document.getElementById("game"), loading=document.getElementById("loading");
 const frame=document.getElementById("screen"), full=document.getElementById("fullscreen"), tip=document.getElementById("fullscreen-tip");
@@ -79,8 +79,8 @@ function renderPixelRatio(){
   const pixels = Math.max(1, canvas.clientWidth * canvas.clientHeight);
   return Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(pixelBudget / pixels)));
 }
-window.MegaPonkLoading.beforeLoad(()=>document.querySelector(".book-binding").decode().then(()=>createUnityInstance(canvas,{
-  dataUrl:"Build/Web.data.unityweb?v=d7e505527db06404",frameworkUrl:"Build/Web.framework.js.unityweb?v=3316cf679e969c71",codeUrl:"Build/Web.wasm.unityweb?v=cddcf81d848f4d85",
+window.MegaPonkLoading.beforeLoad(()=>Promise.all([document.querySelector(".book-binding").decode(), document.getElementById("journal-desk").decode(), document.querySelector(".book-front>img").decode(), document.getElementById("journal-leather").decode()]).then(()=>createUnityInstance(canvas,{
+  dataUrl:"Build/Web.data.unityweb?v=01af0deebbee8652",frameworkUrl:"Build/Web.framework.js.unityweb?v=e9ac2177c9ec6e8d",codeUrl:"Build/Web.wasm.unityweb?v=e92672760ecec3f9",
   streamingAssetsUrl:"StreamingAssets",companyName:"MegaPonk",productName:"MegaPonk",
   productVersion:"0.1.0",devicePixelRatio:renderPixelRatio(),
   cacheControl(url) {
