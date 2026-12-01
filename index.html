@@ -24,47 +24,42 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-acti
 #fullscreen-tip{position:absolute;z-index:3;right:8px;bottom:55px;max-width:18rem;padding:.75rem;border-radius:6px;background:#281e17;color:#ffe8b9}
 @media(display-mode:standalone){#fullscreen{display:none}}
 </style>
-<link rel="preload" as="image" href="loading-tree.webp?v=8f72be5cd8a57e19" fetchpriority="high">
-<link rel="stylesheet" href="loading.css?v=ff62b3038f75075c">
+<link rel="preload" as="image" href="home-trail.webp?v=58835ab174ccf37e" fetchpriority="high">
+<link rel="stylesheet" href="loading.css?v=7a2f9dcc892b55dc">
 </head>
 <body>
 <div id="screen"><main><canvas id="game" tabindex="0" aria-label="MegaPonk"></canvas>
 <section id="battle-loading" hidden role="status" aria-label="Загрузка боя"><div>Загрузка боя <output>0%</output><progress max="100" value="0"></progress></div></section>
 
-<img id="journal-leather" src="loading-leather.webp?v=d16aeb117dd82c82" alt="" hidden>
 <img id="journal-desk" src="wide-desk.webp?v=dcd582bff274d22a" alt="" hidden>
-<div id="loading"><div class="book-stage"><img class="book-binding" src="nickname-book.webp?v=64133773f28158e1" alt=""><aside id="prep-verso" hidden aria-hidden="true"><div class="verso-art"></div><h2>Подготовка</h2><p>Выбери героя и снаряжение для забега.</p></aside>
-<section id="prep-page" aria-label="Подготовка" hidden>
-  <div class="prep-heading"><button id="prep-home" class="journal-arrow" type="button" aria-label="Главное меню">←</button><h1>Подготовка</h1></div>
-  <div class="prep-portrait">
-    <button id="prev-hero" class="journal-arrow" type="button" aria-label="Предыдущий герой">‹</button>
-    <div id="early-hero" aria-hidden="true"></div>
-    <button id="next-hero" class="journal-arrow" type="button" aria-label="Следующий герой">›</button>
+<div id="loading"><div class="book-stage"><img class="book-binding" src="nickname-book.webp?v=64133773f28158e1" alt=""><aside id="home-verso" aria-hidden="true"><div class="verso-art"></div><h2 id="verso-title">Начало пути</h2><p id="verso-hint">Нажми «Играть», чтобы подготовиться к бою. Если у тебя уже есть забег, нажми «Продолжить».</p></aside>
+<section id="home-page" aria-label="Главное меню">
+  <div class="home-header">
+    <button type="button" class="header-plate" id="home-account">Войти</button>
+    <div class="header-plate home-wallet"><img src="home-coin.webp?v=65b04d89c5a21266" alt="">Монеты</div>
   </div>
-  <h2 id="early-hero-name"></h2>
-  <div class="prep-row"><button id="prev-weapon" class="journal-arrow" type="button" aria-label="Предыдущее оружие">‹</button><div class="equipment"><i id="early-weapon"></i><div><small>Оружие</small><strong id="weapon-name"></strong></div></div><button id="next-weapon" class="journal-arrow" type="button" aria-label="Следующее оружие">›</button></div>
-  <div class="prep-row"><button id="prev-relic" class="journal-arrow" type="button" aria-label="Предыдущий предмет">‹</button><div class="equipment"><i id="early-relic"></i><div><small>Предмет</small><strong id="relic-name"></strong></div></div><button id="next-relic" class="journal-arrow" type="button" aria-label="Следующий предмет">›</button></div>
-  <p id="prep-note" role="status"></p>
-  <button id="prep-fight" class="prep-primary" type="button">В бой</button>
-  <button id="prep-rooms" class="prep-link" type="button">Комнаты</button>
+  <button type="button" id="home-settings" aria-label="Настройки"></button>
+  <h1>MegaPonk</h1>
+  <img class="home-art" src="home-trail.webp?v=58835ab174ccf37e" alt="">
+  <nav aria-label="Главное меню"><button type="button" id="home-play">Играть</button>
+    <button type="button" class="home-tab" id="home-ranking">Рейтинг</button>
+    <button type="button" class="home-tab" id="home-levels">Уровни</button></nav>
 </section>
-<div class="book-front"><img src="loading-tree.webp?v=8f72be5cd8a57e19" alt="MegaPonk — обложка книги" fetchpriority="high"><section id="nickname-screen" aria-label="Вход в игру" hidden>
-  <div id="login-panel">
+<section id="nickname-screen" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+  <div id="login-panel"><h2 id="login-title">Вход в игру</h2>
     <div class="signet-frame">
       <div id="google-login"><button class="google-placeholder" type="button" disabled>Войти через Google</button></div>
     </div>
     <p id="login-status" role="status" aria-live="polite"></p>
-    <button class="book-action" type="button" id="guest-login">Играть как гость</button>
-  </div>
-</section><div class="book-meter" role="progressbar" aria-label="Загрузка игры" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="book-meter-fill"></div></div><span class="book-percent" aria-label="Загружено 0 процентов">0%</span></div></div><div id="loading-error" role="alert" hidden><span id="loading-message">Не удалось загрузить игру. Проверь соединение и попробуй ещё раз.</span><button id="loading-retry" type="button">Повторить</button></div></div></main>
+    <button class="book-action" type="button" id="guest-login">Войти как гость</button>
+    <button type="button" id="cancel-login">Назад</button></div>
+</section></div><div id="loading-error" role="alert" hidden><span id="loading-message">Не удалось загрузить игру. Проверь соединение и попробуй ещё раз.</span><button id="loading-retry" type="button">Повторить</button></div></div></main>
 <button id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 <span id="fullscreen-tip" role="status" hidden></span></div>
 
 <script id="battle-catalog" type="application/json">{"packs":[{"file":"Battle/archerspiritidle-995e0a3774b88323a781cc5b.bundle.gz","integrity":"sha256-mV4KN3S4gyOngcxbbLvOJZL+fxlYaBTMsCXWDcQE7rY=","bytes":36378,"keys":["Art/ArcherSpiritIdle"]},{"file":"Battle/runemage-0cc89ac36a4fc8ac1414018a.bundle.gz","integrity":"sha256-DMiaw2pPyKwUFAGKK6Tk8UKg5otrfjnKteUb8/IAqh4=","bytes":36772,"keys":["Art/RuneMage"]},{"file":"Battle/battlemobs-f1811e115c60c4215a74ea60.bundle.gz","integrity":"sha256-8YEeEVxgxCFadOpgjXpksNnS3SD2LzVvtWfC+1/F7J4=","bytes":212317,"keys":["Atlases/BattleMobs"]},{"file":"Battle/battlelatemobs-55f7d380a7f74292da4e24d6.bundle.gz","integrity":"sha256-VffTgKf3QpLaTiTWyARs3Y36FofJNti4TAHfuUmKM7g=","bytes":165101,"keys":["Atlases/BattleLateMobs"]},{"file":"Battle/battleui-c89b602e3714703ea507a807.bundle.gz","integrity":"sha256-yJtgLjcUcD6lB6gHRRzRBxOFQsg3bPhU2poRZH3pdFk=","bytes":202691,"keys":["Atlases/BattleUI"]},{"file":"Battle/battlecards-8e216cfa36b7f055eb3936ac.bundle.gz","integrity":"sha256-jiFs+ja38FXrOTasn2IogmIbNpkqyl+455WnU/1gEbU=","bytes":344640,"keys":["Atlases/BattleCards"]},{"file":"Battle/iceshardframes-103345be17df494cc92fd6c1.bundle.gz","integrity":"sha256-EDNFvhffSUzJL9bBiUDzh8vD3C0AVdHUOM+OgjAv6M8=","bytes":48361,"keys":["Art/IceShardFrames","Art/IceBreakFrames"]},{"file":"Battle/embershardframes-7a1c0b1068b9f6d8e94591da.bundle.gz","integrity":"sha256-ehwLEGi59tjpRZHax/scdiUGMrnESqxUc9UYTFlsKbM=","bytes":107727,"keys":["Art/EmberShardFrames","Art/EmberBurstFrames"]},{"file":"Battle/starnova-a0f7ec3b8fab6fc7a14d5a66.bundle.gz","integrity":"sha256-oPfsO4+rb8ehTVpmFhfbqPAEBwu/tC/W89HbVubKy1c=","bytes":59901,"keys":["Art/StarNova"]},{"file":"Battle/pickupturns-1b1c99db289e44d765ceb70d.bundle.gz","integrity":"sha256-GxyZ2yieRNdlzrcNZHMdQ6yLnL5io/0mGmUNpnt4m6c=","bytes":196969,"keys":["Art/PickupTurns","Art/ArcherSoul","Art/ReviveFlare","Art/FireSealRunes"]},{"file":"Battle/arrowflights-42ea6beb41a13f665389fe83.bundle.gz","integrity":"sha256-Qupr60GhP2ZTif6DJZUqFyXbqqkIaqIE66vAMskQ14A=","bytes":112858,"keys":["Art/ArrowFlights","Art/PaintedArrowParticles","Atlases/BowPoses"]}]}</script>
-<script id="prep-catalog" type="application/json">{"weapons":[{"hero":"archer","name":"Деревянный лук","level":1},{"hero":"archer","name":"Ледяной лук","level":2},{"hero":"archer","name":"Огненный лук","level":3},{"hero":"archer","name":"Обсидиановый лук","level":4},{"hero":"archer","name":"Солнечный лук","level":6},{"hero":"archer","name":"Звёздный лук","level":7},{"hero":"archer","name":"Грозовой лук","level":5},{"hero":"mage","name":"Огненный посох","level":1},{"hero":"mage","name":"Ледяной посох","level":2},{"hero":"mage","name":"Грозовой посох","level":3},{"hero":"mage","name":"Посох некроманта","level":4},{"hero":"warrior","name":"Стальная секира","level":1}],"relics":["Пусто","Магнит","Раздвоенный колчан","Маска вампира","Кольцо молнии","Песочные часы","Браслет отпора","Пояс портала"],"mageLevel":5}</script>
 <script src="battle-packs.js?v=2a7f7a9fe43bb97e"></script>
-<script src="loading-book.js?v=3ff297f3d8d18eed"></script>
-<script src="loading.js?v=8db644df819f4104"></script>
+<script src="loading.js?v=b3711814b460b710"></script>
 
 <script>
 const canvas=document.getElementById("game"), loading=document.getElementById("loading");
@@ -97,7 +92,7 @@ function renderPixelRatio(){
   return Math.min(window.devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(pixelBudget / pixels)));
 }
 function startGame() {
-  if (!window.MegaPonkLoading || !window.MegaPonkPrep || !window.MegaPonkBattle) {
+  if (!window.MegaPonkLoading || !window.MegaPonkBattle) {
     document.getElementById("nickname-screen").hidden = true;
     document.getElementById("loading-error").hidden = false;
     document.getElementById("loading-retry").onclick = () => location.reload();
@@ -105,7 +100,7 @@ function startGame() {
   }
   const login = new Promise(resolve => window.MegaPonkLoading.beforeLoad(resolve));
   const entry = Promise.all([login, ...Array.from(
-    document.querySelectorAll(".book-binding, #journal-desk, .book-front>img, #journal-leather"),
+    document.querySelectorAll(".book-binding, #journal-desk"),
     image => image.decode()
   )]).then(() => { window.MegaPonkLoading.entryReady = true; });
   const loader = document.createElement("script");
@@ -113,10 +108,10 @@ function startGame() {
     loader.onload = resolve;
     loader.onerror = () => reject(new Error("Unity loader unavailable"));
   });
-  loader.src = "Build/Web.loader.js?v=3c26a7a3607bcc8c";
+  loader.src = "Build/Web.loader.js?v=2e31692b6c906866";
   document.head.appendChild(loader);
   const engine = library.then(() => createUnityInstance(canvas,{
-    dataUrl:"Build/Web.data.unityweb?v=179d2b6dc6f002bd",frameworkUrl:"Build/Web.framework.js.unityweb?v=f0301eb5ebdc67ec",codeUrl:"Build/Web.wasm.unityweb?v=0928074d385e5c47",
+    dataUrl:"Build/Web.data.unityweb?v=3cee0b45054a2236",frameworkUrl:"Build/Web.framework.js.unityweb?v=b72d913c12cc369d",codeUrl:"Build/Web.wasm.unityweb?v=edd055d2826a9505",
     streamingAssetsUrl:"StreamingAssets",companyName:"MegaPonk",productName:"MegaPonk",
     productVersion:"0.1.0",devicePixelRatio:renderPixelRatio(),
     cacheControl(url) {
@@ -127,7 +122,7 @@ function startGame() {
       return file.pathname.endsWith(".bundle") ? "must-revalidate" : "no-store";
     },
     autoSyncPersistentDataPath:true
-  }, progress => window.MegaPonkLoading.progress(progress)));
+  }));
   Promise.all([engine, entry]).then(([instance]) => {
     new ResizeObserver(() => { instance.Module.devicePixelRatio = renderPixelRatio(); }).observe(canvas);
     window.MegaPonkLoading.engineReady();
