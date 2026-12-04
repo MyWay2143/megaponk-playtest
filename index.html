@@ -108,10 +108,10 @@ function startGame() {
     loader.onload = resolve;
     loader.onerror = () => reject(new Error("Unity loader unavailable"));
   });
-  loader.src = "Build/Web.loader.js?v=2e31692b6c906866";
+  loader.src = "Build/Web.loader.js?v=55cf083ed1d2bb84";
   document.head.appendChild(loader);
   const engine = library.then(() => createUnityInstance(canvas,{
-    dataUrl:"Build/Web.data.unityweb?v=3cee0b45054a2236",frameworkUrl:"Build/Web.framework.js.unityweb?v=b72d913c12cc369d",codeUrl:"Build/Web.wasm.unityweb?v=edd055d2826a9505",
+    dataUrl:"Build/Web.data.unityweb?v=8d8e08cb60c3475a",frameworkUrl:"Build/Web.framework.js.unityweb?v=9369c6ef4647cdf6",codeUrl:"Build/Web.wasm.unityweb?v=8f1350153d2fcb81",
     streamingAssetsUrl:"StreamingAssets",companyName:"MegaPonk",productName:"MegaPonk",
     productVersion:"0.1.0",devicePixelRatio:renderPixelRatio(),
     cacheControl(url) {
